@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(HenonHeiles CXX)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17 -O2 -Wall")
+add_executable(henon_heiles main.cpp)
+find_package(PkgConfig)
+pkg_check_modules(SFML REQUIRED sfml-graphics sfml-window sfml-system)
+include_directories(${SFML_INCLUDE_DIRS})
+target_link_libraries(henon_heiles ${SFML_LIBRARIES})
